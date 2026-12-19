@@ -38,6 +38,7 @@ jobs:
           node .github/scripts/validate_workflow_pins.js
           node --check .github/scripts/validate_test_evidence.js
           node --check .github/scripts/validate_security_evidence.js
+          node --test .github/scripts/validate_security_evidence.test.js
           python3 -m py_compile .github/scripts/validate_codeql_sarif.py .github/scripts/validate_codeql_sarif_selfcheck.py .github/scripts/validate_security_stack.py
           python3 .github/scripts/validate_codeql_sarif_selfcheck.py
           python3 .github/scripts/validate_security_stack.py
@@ -104,13 +105,13 @@ jobs:
           [[ "$(node --version)" == "v$(cat .nvmrc)" ]]
           npm install --global --ignore-scripts --no-audit --no-fund "npm@${NPM_VERSION}"
           [[ "$(npm --version)" == "$NPM_VERSION" ]]
-      - name: Audit npm dependency graph at HIGH/CRITICAL severity
+      - name: Audit npm dependency graph at every advisory severity
         shell: bash
         run: |
           set -euo pipefail
           mkdir -p reports/security/npm
           set +e
-          npm audit --audit-level=high --json > reports/security/npm/audit.json
+          npm audit --audit-level=low --json > reports/security/npm/audit.json
           audit_status=$?
           set -e
           node .github/scripts/validate_security_evidence.js npm-audit reports/security/npm/audit.json
@@ -122,7 +123,7 @@ jobs:
           console.log('### npm advisory gate');
           console.log('');
           console.log(`- Dependency graph: ${dependencies.total} total / ${dependencies.dev} development dependencies`);
-          console.log(`- Gated advisories: HIGH=${vulnerabilities.high ?? 0}, CRITICAL=${vulnerabilities.critical ?? 0}`);
+          console.log(`- Gated advisory counts: ${JSON.stringify(vulnerabilities)}`);
           console.log(`- npm: ${process.env.NPM_VERSION}`);
           console.log('- Scope: committed npm lock graph including development dependencies used to execute the framework');
           NODE

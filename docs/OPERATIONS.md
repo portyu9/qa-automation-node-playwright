@@ -153,7 +153,7 @@ Generic diagnostics intentionally exclude request bodies, auth headers, cookies,
 
 - `ci.yml` — primary Node quality/runtime line: reviewed lifecycle-script installation, lint, Jest coverage, evidence validation, Playwright discovery, and required Chromium execution; supported fast compatibility also runs independently.
 - `extended.yml` — Chromium/Firefox/WebKit compatibility plus an additional real Chromium browser contract on the supported compatibility line.
-- `security.yml` — CodeQL JavaScript/TypeScript SAST, npm Audit HIGH/CRITICAL advisory gating, independent Trivy filesystem/dependency/configuration/secret scanning, and pull-request Dependency Review when GitHub Dependency graph is available.
+- `security.yml` — CodeQL JavaScript/TypeScript SAST, all-severity npm advisory gating, independent Trivy filesystem/dependency/configuration/secret scanning, and pull-request Dependency Review when GitHub Dependency graph is available.
 - `docs.yml` — local-link, badge, Mermaid, repository-map, workflow-contract, and governance validation.
 
 When GitHub Dependency graph is unavailable, npm Audit and Trivy remain repository-wide security gates. They are not presented as equivalent to change-aware Dependency Review.
@@ -170,7 +170,7 @@ Dependabot maintains **npm** and **GitHub Actions**.
 - Actions are treated as executable supply-chain dependencies;
 - direct framework dependencies are exact-pinned and the lockfile is the reproducible complete graph;
 - npm lifecycle-script policy permits only reviewed package/version script entries declared in `allowScripts`;
-- npm Audit independently gates HIGH/CRITICAL advisories;
+- npm Audit independently gates every advisory severity;
 - automated PRs still must clear unit/browser/security/docs gates and be reviewed for release notes, browser/Node impact, lifecycle scripts, and transitive changes.
 
 Dependabot complements lockfile reproducibility, lifecycle-script approval, npm Audit, CodeQL, Dependency Review, and Trivy.
@@ -214,3 +214,11 @@ Dependabot complements lockfile reproducibility, lifecycle-script approval, npm 
 - [`../CONTRIBUTING.md`](../CONTRIBUTING.md) — change-quality expectations.
 
 A strong Playwright framework makes the failed boundary obvious: configuration, local target lifecycle, browser runtime, browser/context event semantics, application behavior, compatibility, API/data policy, evidence, or explicit deployed environment.
+
+## Patched dependency consumer qualification
+
+The committed graph overrides transitive glob, minimatch, and semver to patched versions without changing direct Jest, Playwright, ESLint, or native SQLite versions. These overrides cross major ranges, so `npm run test:dependencies` executes actual installed TestExclude discovery/exclusion, Jest glob resolution and abort behavior, literal matcher semantics, Babel target parsing, Istanbul instrumentation, and make-dir consumers. Both unit commands execute these tests before the existing Jest suites, including Node 22 compatibility and primary Node 24 coverage.
+
+The npm evidence validator requires a successful version-2 report, explicit nonnegative safe-integer counters for every severity, consistent totals, an empty finding inventory, and the unchanged substantive total/development graph floors. LOW, MODERATE, and informational findings cannot hide behind HIGH/CRITICAL-only success. Its positive/adversarial tests execute both before security scanners and in each Node lane. Trivy remains an independent control with its separately declared scope; npm's stricter policy does not change that scope or claim native Dependency Review access was restored.
+
+A temporary read-only resolver generated the lock under the exact repository toolchain with lifecycle scripts disabled. The artifact's bytes were verified before committing and the resolver was removed. Ordinary CI still installs the committed graph using the unchanged strict reviewed lifecycle-script allowlist. Jest coverage floors, native SQLite functionality, browser matrix, privacy/evidence contracts, and owner-authenticated dependency governance remain mandatory.
