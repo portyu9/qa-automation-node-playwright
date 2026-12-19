@@ -9,7 +9,7 @@ const test = require('node:test');
 const vm = require('node:vm');
 
 const manifest = require('../package.json');
-const from = (name) => createRequire(require.resolve(name + '/package.json'));
+const from = (name) => createRequire(require.resolve(name));
 
 function fixture() {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'playwright-coverage-{literal}-'));
