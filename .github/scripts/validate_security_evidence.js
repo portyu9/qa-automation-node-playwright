@@ -13,7 +13,7 @@ const GOVERNED_PACKAGES = [
 ];
 
 function fail(message) {
-  throw new Error(message);
+  throw new Error(`Security evidence validation failed: ${message}`);
 }
 
 function readJson(path) {
@@ -41,24 +41,58 @@ function lockedVersion(lock, name) {
 
 function validateNpmAudit(path) {
   const report = readJson(path);
-  const vulnerabilities = report.metadata?.vulnerabilities;
-  const dependencies = report.metadata?.dependencies;
-  if (!vulnerabilities || !dependencies) {
-    fail('npm audit evidence lacks vulnerability/dependency metadata');
+  if (
+    !report ||
+    typeof report !== 'object' ||
+    Array.isArray(report) ||
+    report.auditReportVersion !== 2 ||
+    Object.hasOwn(report, 'error')
+  ) {
+    fail('npm audit evidence must be a successful version-2 report');
   }
-  if (!Number.isInteger(dependencies.total) || dependencies.total < 300) {
+
+  const dependencies = report.metadata?.dependencies;
+  const vulnerabilities = report.metadata?.vulnerabilities;
+  if (!dependencies || !vulnerabilities) {
+    fail('npm audit evidence lacks dependency or vulnerability metadata');
+  }
+
+  if (!Number.isSafeInteger(dependencies.total) || dependencies.total < 300) {
     fail(`npm audit dependency graph is unexpectedly shallow: total=${dependencies.total}`);
   }
-  if (!Number.isInteger(dependencies.dev) || dependencies.dev < 250) {
-    fail(`npm audit dev-dependency graph is unexpectedly shallow: dev=${dependencies.dev}`);
+  if (
+    !Number.isSafeInteger(dependencies.dev) ||
+    dependencies.dev < 250 ||
+    dependencies.dev > dependencies.total
+  ) {
+    fail(`npm audit development graph is inconsistent: dev=${dependencies.dev}`);
   }
-  const high = Number(vulnerabilities.high ?? 0);
-  const critical = Number(vulnerabilities.critical ?? 0);
-  if (high !== 0 || critical !== 0) {
-    fail(`npm audit contains gated advisories: HIGH=${high} CRITICAL=${critical}`);
+
+  const severities = ['info', 'low', 'moderate', 'high', 'critical'];
+  for (const severity of [...severities, 'total']) {
+    if (!Number.isSafeInteger(vulnerabilities[severity]) || vulnerabilities[severity] < 0) {
+      fail(`npm audit has a missing or invalid ${severity} vulnerability count`);
+    }
   }
+  const total = severities.reduce((count, severity) => count + vulnerabilities[severity], 0);
+  if (!Number.isSafeInteger(total) || total !== vulnerabilities.total) {
+    fail('npm audit vulnerability counters disagree with the reported total');
+  }
+
+  if (
+    !report.vulnerabilities ||
+    typeof report.vulnerabilities !== 'object' ||
+    Array.isArray(report.vulnerabilities)
+  ) {
+    fail('npm audit evidence lacks a valid vulnerability inventory');
+  }
+  if (total !== 0 || Object.keys(report.vulnerabilities).length !== 0) {
+    const counts = severities.map((severity) => `${severity}=${vulnerabilities[severity]}`);
+    fail(`npm audit contains advisories at any severity: ${counts.join(', ')}, total=${total}`);
+  }
+
   console.log(
-    `Validated npm audit evidence: total=${dependencies.total}, dev=${dependencies.dev}, HIGH=0, CRITICAL=0`,
+    `Validated npm audit evidence: total=${dependencies.total}, dev=${dependencies.dev}, ALL=0`,
   );
 }
 

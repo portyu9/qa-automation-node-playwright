@@ -77,6 +77,8 @@ def main() -> int:
         "SARIF retention": "Upload CodeQL SARIF evidence",
         "SARIF self-check": "python3 .github/scripts/validate_codeql_sarif_selfcheck.py",
         "stack inventory self-check": "python3 .github/scripts/validate_security_stack.py",
+        "all-severity npm audit": "npm audit --audit-level=low --json",
+        "npm evidence self-check": "node --test .github/scripts/validate_security_evidence.test.js",
     }
     for name, needle in required_contracts.items():
         if needle not in workflow_text:

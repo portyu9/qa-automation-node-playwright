@@ -13,15 +13,16 @@
     "workflow-pins:check": "node .github/scripts/validate_workflow_pins.js",
     "runtime-contract:check": "node .github/scripts/validate_runtime_contract.js",
     "test": "npm run test:unit && npm run test:e2e",
-    "test:unit": "jest --runInBand",
-    "test:unit:coverage": "jest --runInBand --coverage",
+    "test:unit": "npm run test:dependencies && jest --runInBand",
+    "test:unit:coverage": "npm run test:dependencies && jest --runInBand --coverage",
     "test:e2e": "playwright test",
     "test:smoke": "playwright test --grep @smoke",
     "test:chromium": "playwright test --project=chromium",
     "test:headed": "playwright test --headed --project=chromium",
     "test:debug": "playwright test --debug --project=chromium --workers=1",
     "test:list": "playwright test --list",
-    "report": "playwright show-report"
+    "report": "playwright show-report",
+    "test:dependencies": "node --test scripts/dependency-consumers.test.js && node --test .github/scripts/validate_security_evidence.test.js"
   },
   "license": "MIT",
   "allowScripts": {
@@ -39,5 +40,10 @@
     "jest": "30.5.2",
     "playwright": "1.66.0",
     "supertest": "7.3.2"
+  },
+  "overrides": {
+    "glob": "14.0.8",
+    "minimatch": "11.0.18",
+    "semver": "7.8.6"
   }
 }
