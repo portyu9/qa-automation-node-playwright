@@ -222,3 +222,13 @@ The committed graph overrides transitive glob, minimatch, and semver to patched 
 The npm evidence validator requires a successful version-2 report, explicit nonnegative safe-integer counters for every severity, consistent totals, an empty finding inventory, and the unchanged substantive total/development graph floors. LOW, MODERATE, and informational findings cannot hide behind HIGH/CRITICAL-only success. Its positive/adversarial tests execute both before security scanners and in each Node lane. Trivy remains an independent control with its separately declared scope; npm's stricter policy does not change that scope or claim native Dependency Review access was restored.
 
 A temporary read-only resolver generated the lock under the exact repository toolchain with lifecycle scripts disabled. The artifact's bytes were verified before committing and the resolver was removed. Ordinary CI still installs the committed graph using the unchanged strict reviewed lifecycle-script allowlist. Jest coverage floors, native SQLite functionality, browser matrix, privacy/evidence contracts, and owner-authenticated dependency governance remain mandatory.
+
+## Scanner currency and controller liveness
+
+GitHub Actions updates are checked at 09:00 America/New_York every calendar day, including weekends. Ordinary Actions retain a three-day stabilization cooldown; only the `github/codeql-action/*` scanner family is exempt. Immutable action pins, native bot/source provenance, independent owner approval, complete exact-head qualification and post-merge checks still govern acceptance. Faster discovery is not unconditional merge authority.
+
+The executable scanner policy rejects stale/mutable/mismatched CodeQL references, disabled or redirected discovery, hidden YAML policy authority, broad cooldown exemptions and weekday-only schedules. It runs in required security checks and read-only governance self-tests, and its source is manual-review protected. The CodeQL action selects its own matching patched CLI; no independently frozen `tools` input is introduced.
+
+The existing governance and Autofix concurrency groups remain unchanged, with one running controller and native `queue: max` pending capacity. This prevents an otherwise valid waiting wake being replaced by a later no-op wake. GitHub bounds the pending queue to 100, so scheduled reconciliation and live-source authorization remain required; a wake never grants merge permission by itself.
+
+Native Dependency Review remains a separate coverage boundary. An authenticated comparison refusal is not restored by patched scanners, green independent audits or an empty bot queue. Track administrator/platform restoration separately in the cross-repository coverage exceptions.

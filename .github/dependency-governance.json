@@ -70,7 +70,8 @@
     "scripts/dependency-consumers.test.js",
     ".github/scripts/validate_security_evidence.test.js",
     ".github/workflows/dependency-governance-signal.yml",
-    ".github/scripts/dependency-governance-signal.selfcheck.mjs"
+    ".github/scripts/dependency-governance-signal.selfcheck.mjs",
+    ".github/scripts/validate_scanner_updates.py"
   ],
   "ecosystems": {
     "npm": {
